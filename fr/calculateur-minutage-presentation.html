@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cdn.paddle.com; connect-src 'self' https://cloudflareinsights.com https://api.slidepace.com https://*.paddle.com; frame-src https://*.paddle.com; img-src 'self' data: https://*.paddle.com; style-src 'self' 'unsafe-inline' https://*.paddle.com; font-src 'self' https://*.paddle.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur de minutage pour présentation, avec déroulé à imprimer</title>
+<meta name="description" content="Calculateur gratuit pour exposés, cours et ateliers : saisissez chaque partie et sa durée, obtenez les heures de passage, le temps restant et un déroulé à imprimer.">
+<link rel="canonical" href="https://slidepace.com/fr/calculateur-minutage-presentation.html">
+<link rel="alternate" hreflang="en" href="https://slidepace.com/presentation-timing-calculator.html">
+<link rel="alternate" hreflang="fr" href="https://slidepace.com/fr/calculateur-minutage-presentation.html">
+<link rel="alternate" hreflang="x-default" href="https://slidepace.com/presentation-timing-calculator.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='18' r='12' fill='white' stroke='%231c2230' stroke-width='3'/%3E%3Crect x='13' y='2' width='6' height='3' rx='1' fill='%231c2230'/%3E%3Cpath d='M16 18 L16 10' stroke='%231f6feb' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../guides.css">
+<link rel="stylesheet" href="../timing.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="18" r="12" fill="none" stroke="currentColor" stroke-width="3"/><rect x="13" y="2" width="6" height="3" rx="1" fill="currentColor"/><path d="M16 18 L16 10" stroke="#1f6feb" stroke-width="3" stroke-linecap="round"/></svg>SlidePace</a>
+    <nav class="site-nav" aria-label="Menu principal">
+      <a href="index.html">Accueil</a>
+      <a href="faq.html">FAQ</a>
+      <a href="pricing.html">Tarifs</a>
+      <a href="mailto:contact@slidepace.com">Contact</a>
+      <a class="lang-switch" href="../presentation-timing-calculator.html" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+  <div class="wrap">
+<h1 class="no-print">Calculateur de minutage pour présentation</h1>
+<p class="lead no-print">Saisissez chaque partie de votre exposé, de votre cours ou de votre atelier, avec sa durée en minutes. Vous obtenez l’heure de début et de fin de chaque partie, le temps qui reste et un déroulé à imprimer.</p>
+<p class="muted no-print">Votre saisie reste dans cette page : elle n’est ni envoyée ni enregistrée, et elle disparaît quand vous fermez la page.</p>
+<noscript><p class="note">Ce calculateur a besoin de JavaScript, qui est désactivé dans votre navigateur.</p></noscript>
+<section id="timing" class="timing" aria-label="Calculateur de minutage" hidden>
+<div class="timing-form">
+<div class="timing-settings">
+  <label>Titre (facultatif) <input id="timing-title" type="text" maxlength="120" autocomplete="off" spellcheck="false"></label>
+  <label>Heure de début <input id="timing-start" type="time" value="09:00" autocomplete="off"></label>
+  <label>Temps disponible, en minutes (facultatif) <input id="timing-available" type="text" inputmode="numeric" maxlength="4" value="75" autocomplete="off"></label>
+</div>
+<table class="timing-input">
+<thead><tr><th scope="col" class="timing-number"><span class="sr-only">Numéro</span></th><th scope="col">Partie</th><th scope="col" class="timing-minutes">Minutes</th><th scope="col" class="timing-remove"><span class="sr-only">Retirer</span></th></tr></thead>
+<tbody id="timing-rows"></tbody>
+</table>
+<template id="timing-row"><tr><td class="timing-number" data-field="number"></td><td><input data-field="name" type="text" maxlength="120" autocomplete="off" spellcheck="false"></td><td class="timing-minutes"><input data-field="minutes" type="text" inputmode="numeric" maxlength="4" autocomplete="off"></td><td class="timing-remove"><button type="button" data-field="remove"><span aria-hidden="true">×</span></button></td></tr></template>
+<p id="timing-limit" class="muted" role="status" hidden></p>
+<div class="timing-actions">
+  <button type="button" id="timing-add">Ajouter une partie</button>
+  <button type="button" id="timing-clear">Tout effacer</button>
+  <button type="button" id="timing-print">Imprimer le déroulé</button>
+</div>
+</div>
+<div class="timing-summary" role="status">
+  <p id="timing-total"></p>
+  <p id="timing-margin" hidden></p>
+  <p id="timing-problems" hidden></p>
+</div>
+<div id="timing-sheet" class="timing-sheet" hidden>
+<h2>Déroulé</h2>
+<p id="timing-sheet-title" hidden></p>
+<div class="table-wrap"><table class="compare-table">
+<thead><tr><th scope="col">Début</th><th scope="col">Fin</th><th scope="col">Partie</th><th scope="col">Durée</th></tr></thead>
+<tbody id="timing-sheet-rows"></tbody>
+</table></div>
+</div>
+<ol id="timing-example" hidden>
+  <li data-minutes="5">Accueil</li>
+  <li data-minutes="20">Premier sujet</li>
+  <li data-minutes="25">Exercice en groupe</li>
+  <li data-minutes="10">Pause</li>
+  <li data-minutes="10">Questions</li>
+</ol>
+<div id="timing-texts" hidden>
+  <span data-text="nameLabel">Partie {n}, nom</span>
+  <span data-text="minutesLabel">Partie {n}, durée en minutes</span>
+  <span data-text="removeLabel">Retirer la partie {n}</span>
+  <span data-text="unnamed">Partie {n}</span>
+  <span data-text="minutes">{m} min</span>
+  <span data-text="hours">{h} h</span>
+  <span data-text="hoursMinutes">{h} h {m} min</span>
+  <span data-text="day">{time} (J+{n})</span>
+  <span data-text="empty">Saisissez au moins une partie avec sa durée.</span>
+  <span data-text="total">Total : {total}.</span>
+  <span data-text="totalEnd">Total : {total}. Fin : {end}.</span>
+  <span data-text="left">Temps restant : {margin}.</span>
+  <span data-text="exact">Les parties occupent exactement le temps disponible.</span>
+  <span data-text="over">Dépassement de {margin}.</span>
+  <span data-text="ignored">Non compté, car la durée manque ou n’est pas un nombre entier de 1 à {n} : partie{s} {list}.</span>
+  <span data-text="startInvalid">Saisissez une heure de début pour obtenir le déroulé.</span>
+  <span data-text="availableInvalid">Le temps disponible est un nombre entier de minutes, de 1 à {n}.</span>
+  <span data-text="limit">Le déroulé est limité à {n} parties.</span>
+</div>
+</section>
+<section class="cta no-print">
+  <p>Pendant le diaporama, SlidePace affiche un compte à rebours par-dessus vos Google Slides™ : réglez-le sur la durée de la partie que vous présentez.</p>
+  <a class="btn" href="https://chromewebstore.google.com/detail/dchbmbjjgcdjkhkkmebpnbhgegchobca?utm_source=site&amp;utm_medium=timing&amp;utm_campaign=fr" rel="noopener">Ajouter à Chrome, gratuit</a>
+</section>
+<section class="no-print">
+<h2>Comment les heures sont calculées</h2>
+<ul>
+  <li>Chaque partie commence à la fin de la précédente. Pour prévoir une pause ou un changement de salle, ajoutez une partie.</li>
+  <li>Le temps restant est le temps disponible moins le total. Si le total est plus long, la page affiche le dépassement.</li>
+  <li>Après minuit, les heures portent la mention « J+1 ».</li>
+  <li>La touche Entrée passe à la partie suivante et la crée si besoin. Un déroulé compte 50 parties au plus.</li>
+</ul>
+</section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <ul class="footer-links">
+      <li><a href="ajouter-minuteur-google-slides.html">Guides</a></li>
+      <li><a href="https://customer-portal.paddle.com/cpl_01m50ryzx8qggj8p5vzk1qxy49" rel="noopener"><strong>Résilier votre contrat</strong></a></li>
+      <li><a href="pricing.html">Tarifs</a></li>
+      <li><a href="terms.html">Conditions générales de vente</a></li>
+      <li><a href="privacy.html">Confidentialité</a></li>
+      <li><a href="refund.html">Remboursement</a></li>
+      <li><a href="terms.html#retractation">Droit de rétractation</a></li>
+      <li><a href="legal.html">Mentions légales</a></li>
+      <li><a href="terms.html#mediation">Médiateur de la consommation : CM2C</a></li>
+      <li>Contact : <a href="mailto:contact@slidepace.com">contact@slidepace.com</a></li>
+    </ul>
+    <p>SlidePace est édité par PPCC Studio (EURL PIERRE-PHILIPPE CONSEIL &amp; COACHING, France). Ce site ne dépose lui-même aucun cookie ; il mesure sa fréquentation sans cookie (Cloudflare Web Analytics) : <a href="/fr/privacy.html#audience">ne plus mesurer mes visites</a>. La page de prix charge le script de paiement de Paddle depuis cdn.paddle.com uniquement lorsque vous choisissez une offre ; le paiement s’effectue dans une fenêtre Paddle, qui utilise ses propres cookies, strictement nécessaires au paiement et à la lutte contre la fraude (<a href="https://www.paddle.com/legal/privacy" rel="noopener">politique de confidentialité de Paddle</a>).</p>
+    <p>© 2026 SlidePace. Google Slides™ est une marque de Google LLC. SlidePace n’est pas affilié à Google. Microsoft and Microsoft Edge are trademarks of the Microsoft group of companies.</p>
+  </div>
+</footer>
+<script src="../timing.js" defer></script>
+<script src="/audience.js" defer></script><!-- seo:analytics -->
+</body>
+</html>

@@ -1,0 +1,51 @@
+/* SlidePace, calculateur de minutage : saisie, déroulé et impression. Complète style.css et guides.css. */
+
+.timing { margin-top: 24px; }
+.timing-settings { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 0 0 16px; }
+.timing-settings label { display: grid; gap: 4px; font-weight: 600; }
+.timing input {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  padding: 8px 10px;
+  width: 100%;
+  min-width: 0;
+}
+.timing input[aria-invalid="true"] { border: 2px solid #be141e; }
+@media (prefers-color-scheme: dark) { .timing input[aria-invalid="true"] { border-color: #ff8a8a; } }
+.timing-input { border-collapse: collapse; width: 100%; }
+.timing-input th { text-align: left; font-size: 0.95rem; }
+.timing-input th, .timing-input td { padding: 4px 6px 4px 0; }
+.timing-input .timing-minutes { width: 7em; }
+.timing-input .timing-number { width: 2em; color: var(--muted); }
+.timing-input .timing-remove { width: 1%; }
+.timing button {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-soft);
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.timing button:disabled { opacity: 0.55; cursor: default; }
+.timing button:focus-visible, .timing input:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.timing-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.timing-summary p { margin: 4px 0; }
+.timing-sheet td { white-space: nowrap; }
+.timing-sheet td:nth-child(3) { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .timing-settings label { width: 100%; }
+  .timing-input .timing-minutes { width: 4.5em; }
+  .timing-input td:nth-child(2) { min-width: 8em; }
+}
+
+@media print {
+  :root { --bg: #fff; --bg-soft: #fff; --text: #000; --muted: #333; --border: #999; }
+  .site-header, .site-footer, .no-print, .timing-form { display: none !important; }
+  main { padding: 0; }
+  .timing-sheet tr { break-inside: avoid; }
+  .timing-sheet thead { display: table-header-group; }
+}

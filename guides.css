@@ -36,6 +36,14 @@
 .related h2 { font-size: 1.1rem; }
 .guides-list { padding-left: 1.2em; }
 
+/* Capture du produit et bloc Pro (scripts/site/content-produit.mjs). */
+.shot { margin: 24px 0; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+.shot figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 8px; }
+.pro { margin: 36px 0 24px; }
+.pro h2 { margin-top: 0; }
+.pro ul { padding-left: 1.2em; }
+
 .lang-list { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin: 10px 0; font-size: 0.95rem; }
 .lang-list ul { display: flex; flex-wrap: wrap; gap: 4px 12px; list-style: none; padding: 0; margin: 0; }
 .lang-list [aria-current] { font-weight: 700; }
