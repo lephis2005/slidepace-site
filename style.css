@@ -1,6 +1,7 @@
 /* SlidePace — feuille de style unique du site (aucune ressource externe). */
 
 :root {
+  color-scheme: light dark; /* champs, icônes et barres de défilement suivent le thème */
   --bg: #ffffff;
   --bg-soft: #f4f6fa;
   --text: #1c2230;
@@ -49,6 +50,7 @@ body {
 
 a { color: var(--accent); }
 a:hover { color: var(--accent-dark); }
+code { overflow-wrap: anywhere; } /* adresses longues : à la ligne sur téléphone */
 
 /* Zones sur fond gris clair (pied de page, cartes, encadrés, tableaux des guides) : bleu un peu plus foncé pour que les
    liens atteignent le contraste AA (audit d'accessibilité du 2026-10-21). Les boutons et pastilles de ces zones
@@ -198,16 +200,17 @@ li { margin-bottom: 4px; }
 /* Page de licence et boutons d'achat */
 .hidden { display: none !important; }
 button.btn { font: inherit; font-weight: 600; border: 0; cursor: pointer; }
+button.btn-secondary { border: 1px solid var(--muted); } /* second bouton : son bord, retiré par la ligne du dessus */
 button.btn:disabled { opacity: 0.55; cursor: default; }
 .form-card { display: grid; gap: 12px; max-width: 40em; margin: 20px 0; }
 .form-card label { font-weight: 600; }
 .form-card input,
 .form-card textarea {
   width: 100%;
-  font: 14px/1.4 ui-monospace, Consolas, monospace;
+  font: 16px/1.4 ui-monospace, Consolas, monospace; /* 16 px : sans cela, un iPhone agrandit la page */
   color: var(--text);
   background: var(--bg);
-  border: 1px solid var(--border);
+  border: 1px solid var(--muted);
   border-radius: 8px;
   padding: 10px;
 }
@@ -218,6 +221,8 @@ button.btn:disabled { opacity: 0.55; cursor: default; }
 .muted { color: var(--muted); font-size: 0.95rem; margin: 0; }
 /* Lien vers Microsoft Edge Add-ons sous les boutons d'installation (accueils, Tarifs, guides, FAQ) ; dans .cta, la marge de .cta .muted. */
 .edge-store { margin-top: 10px; }
+/* Politique de confidentialité : opposition à la mesure, boutons d'aspect de lien. */
+.audience-optout button { font: inherit; padding: 0; border: 0; background: none; color: var(--accent); text-decoration: underline; cursor: pointer; }
 /* Invitation à laisser un avis, après une activation réussie (discrète : texte courant, simple lien). */
 .review { margin: 0; font-size: 0.95rem; }
 .keep-key {

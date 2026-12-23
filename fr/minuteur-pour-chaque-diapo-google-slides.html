@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cdn.paddle.com; connect-src 'self' https://cloudflareinsights.com https://api.slidepace.com https://*.paddle.com; frame-src https://*.paddle.com; img-src 'self' data: https://*.paddle.com; style-src 'self' 'unsafe-inline' https://*.paddle.com; font-src 'self' https://*.paddle.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un minuteur pour chaque diapo Google Slides : ce qui marche — SlidePace</title>
+<meta name="description" content="Donner un temps à chaque diapo Google Slides : avance automatique, vidéo dans la diapo, repères dans les notes, ou minuteur relancé à la main. Ce que fait chaque solution, et ce qu’elle ne fait pas.">
+<link rel="canonical" href="https://slidepace.com/fr/minuteur-pour-chaque-diapo-google-slides.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SlidePace">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Un minuteur pour chaque diapo Google Slides : ce qui marche — SlidePace">
+<meta property="og:description" content="Donner un temps à chaque diapo Google Slides : avance automatique, vidéo dans la diapo, repères dans les notes, ou minuteur relancé à la main. Ce que fait chaque solution, et ce qu’elle ne fait pas.">
+<meta property="og:url" content="https://slidepace.com/fr/minuteur-pour-chaque-diapo-google-slides.html">
+<meta property="og:image" content="https://slidepace.com/img/partage/accueil-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tenez votre temps quand vous présentez avec Google Slides">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://slidepace.com/google-slides-timer-for-each-slide.html">
+<link rel="alternate" hreflang="fr" href="https://slidepace.com/fr/minuteur-pour-chaque-diapo-google-slides.html">
+<link rel="alternate" hreflang="es" href="https://slidepace.com/es/temporizador-para-cada-diapositiva-google-slides.html">
+<link rel="alternate" hreflang="pt-BR" href="https://slidepace.com/pt-br/timer-para-cada-slide-google-slides.html">
+<link rel="alternate" hreflang="de" href="https://slidepace.com/de/timer-pro-folie-google-slides.html">
+<link rel="alternate" hreflang="it" href="https://slidepace.com/it/timer-per-ogni-slide-google-slides.html">
+<link rel="alternate" hreflang="ja" href="https://slidepace.com/ja/google-slides-timer-for-each-slide.html">
+<link rel="alternate" hreflang="x-default" href="https://slidepace.com/google-slides-timer-for-each-slide.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='18' r='12' fill='white' stroke='%231c2230' stroke-width='3'/%3E%3Crect x='13' y='2' width='6' height='3' rx='1' fill='%231c2230'/%3E%3Cpath d='M16 18 L16 10' stroke='%231f6feb' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SlidePace","applicationCategory":"BrowserApplication","operatingSystem":"Google Chrome, Microsoft Edge","inLanguage":"fr","url":"https://slidepace.com/fr/minuteur-pour-chaque-diapo-google-slides.html","description":"Donner un temps à chaque diapo Google Slides : avance automatique, vidéo dans la diapo, repères dans les notes, ou minuteur relancé à la main. Ce que fait chaque solution, et ce qu’elle ne fait pas.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"downloadUrl":"https://chromewebstore.google.com/detail/dchbmbjjgcdjkhkkmebpnbhgegchobca","publisher":{"@type":"Organization","name":"PPCC Studio","url":"https://slidepace.com/"}}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="18" r="12" fill="none" stroke="currentColor" stroke-width="3"/><rect x="13" y="2" width="6" height="3" rx="1" fill="currentColor"/><path d="M16 18 L16 10" stroke="#1f6feb" stroke-width="3" stroke-linecap="round"/></svg>SlidePace</a>
+    <nav class="site-nav" aria-label="Menu principal">
+      <a href="index.html">Accueil</a>
+      <a href="ajouter-minuteur-google-slides.html">Guide</a>
+      <a href="faq.html">FAQ</a>
+      <a href="pricing.html">Tarifs</a>
+      <a href="mailto:contact@slidepace.com">Contact</a>
+      <a class="lang-switch" href="#languages">Langues</a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+  <div class="wrap">
+<h1>Un minuteur pour chaque diapo dans Google Slides : ce qui marche</h1>
+<p class="lead">Google Slides™ sait faire avancer toutes les diapos au même rythme, mais ne montre pas le temps qui reste. SlidePace montre ce temps, mais ne repart pas seul quand vous changez de diapo. Voici ce que vous pouvez faire avec chacun. D’autres extensions Chrome donnent à chaque diapo son propre minuteur : voyez la méthode 4 de notre <a href="ajouter-minuteur-google-slides.html">guide</a>.</p>
+<h2>Le même temps pour toutes les diapos, sans extension</h2>
+<ol>
+  <li>Lancez le diaporama, puis ouvrez <b>Options › Options d’avance automatique</b> en bas de l’écran.</li>
+  <li>Choisissez la vitesse. Les diapos avancent alors seules.</li>
+</ol>
+<p>Aucun décompte ne s’affiche, et la vitesse choisie vaut pour tout le diaporama. Ce réglage est à refaire à chaque présentation.</p>
+<h2>Un décompte sur une seule diapo, sans extension</h2>
+<ul>
+  <li>Insérez une vidéo de compte à rebours dans cette diapo, en lecture automatique. Les étapes sont dans notre <a href="ajouter-minuteur-google-slides.html">guide des quatre méthodes</a>.</li>
+  <li>Il faut une vidéo par diapo à minuter. Elle s’arrête quand vous changez de diapo.</li>
+  <li>Pour moins d’une minute, prenez plutôt des diapos numérotées (5, 4, 3, 2, 1) en avance automatique, dans une présentation à part.</li>
+</ul>
+<h2>Des repères dans vos notes, sans extension</h2>
+<ul>
+  <li>Divisez la durée totale par le nombre de diapos : 20 minutes pour 10 diapos font 2 minutes chacune.</li>
+  <li>Dans les commentaires du présentateur, écrivez le temps qui doit rester : « fin de la diapo 5 : reste 10 min ».</li>
+  <li>Un seul compte à rebours pour tout l’exposé, lancé au début, vous dit alors si vous êtes en retard.</li>
+</ul>
+<h2>SlidePace gratuit : relancer le minuteur à chaque diapo</h2>
+<ol>
+  <li>Ajoutez <a href="https://chromewebstore.google.com/detail/dchbmbjjgcdjkhkkmebpnbhgegchobca?utm_source=site&amp;utm_medium=eachslide&amp;utm_campaign=fr">SlidePace à Chrome</a> (gratuit) et réglez la durée d’une diapo, en minutes entières.</li>
+  <li>Passez à la diapo suivante, puis appuyez sur Alt+Maj+0 et sur Alt+Maj+S : le décompte repart de la durée entière.</li>
+</ol>
+<p>Cela convient à quelques diapos d’exercice. Pour tout un exposé, les repères dans les notes demandent moins de gestes.</p>
+<!-- seo:pro -->
+<h2>SlidePace Pro : une durée pour chaque partie</h2>
+<ul>
+  <li>Dans les Réglages Pro, préparez jusqu’à 10 étapes, chacune avec un nom et une durée à la seconde près, 1:30 par exemple.</li>
+  <li>Choisissez-les ensuite à la ligne « Séquence » de la fenêtre de l’extension.</li>
+  <li>Les étapes se suivent seules, ou à votre signal avec Alt+Maj+→. La diapo affichée ne change pas.</li>
+  <li>Au-delà de 10 diapos, regroupez-les par partie.</li>
+  <li>Pro est facultatif et payant, avec un essai gratuit de 30 jours : <a href="pricing.html">Tarifs</a>.</li>
+</ul>
+<!-- /seo:pro -->
+<p class="note">SlidePace fonctionne dans Google Chrome et Microsoft Edge, sur ordinateur. Le minuteur est sur l’écran du diaporama, pas dans la fenêtre du « Mode Présentateur ».</p>
+<section class="cta">
+  <a class="btn" href="https://chromewebstore.google.com/detail/dchbmbjjgcdjkhkkmebpnbhgegchobca?utm_source=site&amp;utm_medium=eachslide&amp;utm_campaign=fr" rel="noopener">Ajouter à Chrome — gratuit</a>
+  <p class="muted edge-store">Dans Microsoft Edge : <a href="https://microsoftedge.microsoft.com/addons/detail/gcojobnofoademkbkjhmmkkegcnnjjeo" rel="noopener">Microsoft Edge Add-ons</a></p>
+  <p class="muted">Version gratuite, sans compte ; l’extension gratuite ne collecte aucune donnée.</p>
+  <a class="store-badge" href="https://chromewebstore.google.com/detail/dchbmbjjgcdjkhkkmebpnbhgegchobca?utm_source=site&amp;utm_medium=eachslide&amp;utm_campaign=fr" rel="noopener"><img src="../img/chrome-web-store-badge.png" width="206" height="58" alt="Disponible sur le Chrome Web Store"></a>
+</section>
+<nav class="related" aria-label="Guides"><h2>Guides</h2>
+<ul>
+  <li><a href="ajouter-minuteur-google-slides.html">Ajouter un minuteur dans Google Slides</a></li>
+  <li><a href="compte-a-rebours-avec-son-google-slides.html">Un compte à rebours avec son pour Google Slides</a></li>
+  <li><a href="faq.html">Questions fréquentes</a></li>
+</ul>
+</nav>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <ul class="footer-links">
+      <li><a href="ajouter-minuteur-google-slides.html">Guides</a></li>
+      <li><a href="https://customer-portal.paddle.com/cpl_01m50ryzx8qggj8p5vzk1qxy49" rel="noopener"><strong>Résilier votre contrat</strong></a></li>
+      <li><a href="pricing.html">Tarifs</a></li>
+      <li><a href="terms.html">Conditions générales de vente</a></li>
+      <li><a href="privacy.html">Confidentialité</a></li>
+      <li><a href="refund.html">Remboursement</a></li>
+      <li><a href="terms.html#retractation">Droit de rétractation</a></li>
+      <li><a href="legal.html">Mentions légales</a></li>
+      <li><a href="terms.html#mediation">Médiateur de la consommation : CM2C</a></li>
+      
+      <li>Contact : <a href="mailto:contact@slidepace.com">contact@slidepace.com</a></li>
+    </ul>
+    <nav id="languages" class="lang-list" aria-label="Langues"><span>Langues :</span><ul><li><a href="../google-slides-timer-for-each-slide.html" hreflang="en" lang="en">English</a></li><li><span aria-current="page">Français</span></li><li><a href="../es/temporizador-para-cada-diapositiva-google-slides.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt-br/timer-para-cada-slide-google-slides.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/timer-pro-folie-google-slides.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../it/timer-per-ogni-slide-google-slides.html" hreflang="it" lang="it">Italiano</a></li><li><a href="../ja/google-slides-timer-for-each-slide.html" hreflang="ja" lang="ja">日本語</a></li></ul></nav>
+    <p>SlidePace est édité par PPCC Studio (EURL PIERRE-PHILIPPE CONSEIL &amp; COACHING, France). Ce site ne dépose lui-même aucun cookie ; il mesure sa fréquentation sans cookie (Cloudflare Web Analytics) : <a href="/fr/privacy.html#audience">ne plus mesurer mes visites</a>. La page de prix charge le script de paiement de Paddle depuis cdn.paddle.com uniquement lorsque vous ouvrez la fenêtre de paiement ; le paiement s’effectue dans une fenêtre Paddle, qui utilise ses propres cookies, strictement nécessaires au paiement et à la lutte contre la fraude (<a href="https://www.paddle.com/legal/privacy" rel="noopener">politique de confidentialité de Paddle</a>).</p>
+    <p>© 2026 SlidePace. Google Slides™ est une marque de Google LLC. SlidePace n’est pas affilié à Google. <span lang="en">Microsoft and Microsoft Edge are trademarks of the Microsoft group of companies.</span></p>
+  </div>
+</footer>
+<script src="/audience.js" defer></script><!-- seo:analytics -->
+</body>
+</html>

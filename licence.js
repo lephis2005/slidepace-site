@@ -55,6 +55,7 @@
       slow: 'Paddle’s confirmation is taking longer than expected. Try again in a few minutes with the button above: your purchase is not lost.',
       copied: 'Copied ✓',
       notActivated: 'SlidePace did not answer from this page (extension missing, or another browser profile). Activate the key by hand, as shown below.',
+      notSaved: 'SlidePace answered but did not save the license. Try again with the button above. If it still does not work, activate the key by hand, as shown below.',
       otherLicense: 'SlidePace already holds a license from another purchase, so this page does not replace it. To use this key: open SlidePace, click “Remove license”, then “I have a license key” and paste this key.',
       errors: {
         bad_request: 'This does not look like a Paddle transaction number. Check it on your Paddle receipt (it starts with txn_) and copy-paste it rather than typing it.',
@@ -72,6 +73,7 @@
       slow: 'La confirmation de Paddle prend plus de temps que prévu. Réessayez dans quelques minutes avec le bouton ci-dessus : votre achat n’est pas perdu.',
       copied: 'Copiée ✓',
       notActivated: 'SlidePace n’a pas répondu depuis cette page (extension absente, ou autre profil de navigateur). Activez la clé à la main, comme indiqué ci-dessous.',
+      notSaved: 'SlidePace a répondu, mais n’a pas enregistré la licence. Réessayez avec le bouton ci-dessus. Si cela ne marche toujours pas, activez la clé à la main, comme indiqué ci-dessous.',
       otherLicense: 'SlidePace contient déjà une licence d’un autre achat : cette page ne la remplace pas. Pour utiliser cette clé : ouvrez SlidePace, cliquez sur « Retirer la licence », puis sur « J’ai une clé de licence » et collez cette clé.',
       errors: {
         bad_request: 'Ce numéro ne ressemble pas à un numéro de transaction Paddle. Vérifiez-le sur votre reçu Paddle (il commence par txn_) et copiez-collez-le plutôt que de le taper.',
@@ -176,10 +178,13 @@
       }
       // Licence d'un autre achat déjà enregistrée (refus volontaire de l'extension, 1.2.1 et suivantes) : on le dit.
       if (reply && reply.reason === 'other_license') otherLicense = true;
+      // Tout autre refus (stockage en panne, horloge du PC fausse…) : l'extension est là, on ne la dit pas absente.
+      else if (reply && typeof reply === 'object') notSaved = true;
     }
     return false;
   }
   let otherLicense = false;
+  let notSaved = false;
   let acceptedBy = '';
 
   // La licence reçue est affichée ; elle n'est envoyée à l'extension que sur un clic de l'utilisateur sur « Activer dans
@@ -210,6 +215,7 @@
     if (!shownToken || Date.now() < armedAt) return;
     $('activate').disabled = true;
     otherLicense = false;
+    notSaved = false;
     const reply = await sendToExtension(shownToken);
     $('activate').disabled = false;
     $('activate').classList.toggle('hidden', !!reply);
@@ -219,7 +225,7 @@
     // de la session 31).
     showReview(!!reply && !reply.needsPermission, acceptedBy);
     $('manual').classList.toggle('hidden', !!reply);
-    $('activate-err').textContent = reply ? '' : otherLicense ? T.otherLicense : T.notActivated;
+    $('activate-err').textContent = reply ? '' : otherLicense ? T.otherLicense : notSaved ? T.notSaved : T.notActivated;
     $('activate-err').classList.toggle('hidden', !!reply);
   });
 
@@ -278,10 +284,14 @@
     $('state').textContent = paddleDelay(body.reason) ? T.slow : own(T.errors, body.reason) ? T.errors[body.reason] : T.errors.unavailable;
   }
 
+  // Numéro arrivé avec le paiement : une relance par le bouton garde cette origine. Paddle peut encore ne pas le trouver ;
+  // l'acheteur, qui a payé, ne doit pas lire « numéro introuvable » (session 301). Un autre numéro, tapé : réponse directe.
+  let checkoutTxn = '';
+  const cleanTxn = (value) => value.replace(/\s+/g, '').toLowerCase(); // espaces et majuscules ignorés
   $('lookup').addEventListener('submit', (e) => {
     e.preventDefault();
-    const txn = $('txn').value.replace(/\s+/g, '').toLowerCase(); // espaces et majuscules ignorés
-    if (txn) fetchLicense(txn);
+    const txn = cleanTxn($('txn').value);
+    if (txn) fetchLicense(txn, { fromCheckout: txn === checkoutTxn });
   });
   $('copy').addEventListener('click', async () => {
     try {
@@ -303,6 +313,7 @@
     const rest = params.toString();
     history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + (fromHash ? '' : location.hash));
     $('txn').value = fromUrl;
+    checkoutTxn = cleanTxn(fromUrl);
     fetchLicense(fromUrl, { fromCheckout: true });
   }
 })();

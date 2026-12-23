@@ -41,6 +41,7 @@
       var s = storage();
       try { if (s && optOut) s.setItem(KEY, '1'); else if (s) s.removeItem(KEY); } catch (e) { /* état affiché tel quel */ }
       render();
+      (optOut ? on : off).focus();
     };
   }
   off.addEventListener('click', choose(true));
