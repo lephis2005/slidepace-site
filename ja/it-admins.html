@@ -53,7 +53,7 @@
 <h2 id="permissions">権限</h2>
 <ul>
   <li><code>storage</code>：ユーザーの設定をブラウザ内（拡張機能のローカルストレージ）にのみ保存します。</li>
-  <li><code>scripting</code>（下記のアドレスに限定）：拡張機能のインストール時・更新時に、すでに開いている Google スライドのタブにタイマーを表示し直すために使います。</li>
+  <li><code>scripting</code>（下記のアドレスに限定）：拡張機能のインストール時・更新時に、すでに開いている Google スライドのタブにタイマーを表示するために使います。</li>
   <li>サイトへのアクセス：<code>https://docs.google.com/presentation/*</code> のみ。スライドショー中にタイマーを表示するためです。SlidePace はスライドの内容を読み取りません。</li>
   <li><code>https://api.slidepace.com/*</code> へのアクセス<strong>（オプションの権限）</strong>：SlidePace Pro のユーザーにだけ、ユーザー自身が操作したとき（ライセンスの有効化時、または後で「許可」や「今すぐ確認」を押したとき）に求められます。拒否することもできます。ライセンスの確認に使います。</li>
   <li>2 つのライセンスページ（<code>https://slidepace.com/licence.html</code> と <code>https://slidepace.com/fr/licence.html</code>）からのメッセージのみ受け付けます（<code>externally_connectable</code>）。ライセンスページは、ユーザーが「Activate in SlidePace」ボタンをクリックした後に限り、ライセンスキーを拡張機能に送ることができます。</li>
