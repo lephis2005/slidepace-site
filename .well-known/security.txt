@@ -1,0 +1,6 @@
+# SlidePace (PPCC Studio): how to report a security issue
+Contact: mailto:contact@slidepace.com
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: fr, en
+Canonical: https://slidepace.com/.well-known/security.txt
+Policy: https://slidepace.com/legal.html#security
